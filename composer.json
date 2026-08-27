@@ -1,0 +1,70 @@
+{
+    "name": "imranali/smart-timezone",
+    "description": "Automatic timezone detection and casting for Laravel - auto-detect user timezone from JS, header, cookie, user profile, or IP, and seamlessly cast all dates to local time.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "timezone",
+        "datetime",
+        "detection",
+        "geoip",
+        "casting",
+        "carbon"
+    ],
+    "authors": [
+        {
+            "name": "Imran Ali",
+            "email": "imran.wtwm@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "illuminate/console": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/contracts": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/database": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/http": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/routing": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+        "nesbot/carbon": "^2.67|^3.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0|^11.0",
+        "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
+        "torann/geoip": "^3.0",
+        "laravel/pint": "^1.0"
+    },
+    "suggest": {
+        "torann/geoip": "Required only for IP-based timezone detection ('ip' in detect_from)."
+    },
+    "autoload": {
+        "psr-4": {
+            "ImranAli\\SmartTimezone\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ImranAli\\SmartTimezone\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "test-coverage": "vendor/bin/phpunit --coverage-html coverage",
+        "lint": "vendor/bin/pint"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "ImranAli\\SmartTimezone\\SmartTimezoneServiceProvider"
+            ],
+            "aliases": {
+                "SmartTimezone": "ImranAli\\SmartTimezone\\Facades\\SmartTimezone"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
